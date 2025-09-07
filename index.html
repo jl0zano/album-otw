@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Slideshow</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: white;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      text-align: center;
+      padding: 2vw;
+      box-sizing: border-box;
+    }
+
+    .slide-content {
+      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      font-size: clamp(20px, 10vw, 100px);
+      line-height: 1.1;
+      word-break: break-word;
+    }
+
+    .active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    /* Slide 1: ALBUM OF THE WEEK */
+    #slide1 {
+      animation: colorCycle 2s infinite;
+    }
+
+    @keyframes colorCycle {
+      0%   { background: red; color: yellow; }
+      25%  { background: yellow; color: red; }
+      50%  { background: red; color: yellow; }
+      75%  { background: yellow; color: red; }
+      100% { background: red; color: yellow; }
+    }
+
+    /* Slide 2: Image */
+    #slide2 img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* Slide 3: Text with glow */
+    #slide3 .slide-content {
+      color: white;
+      text-shadow: 0 0 10px white, 0 0 20px white;
+      opacity: 0;
+      animation: fadeInOut 3s ease-in-out forwards;
+    }
+
+    @keyframes fadeInOut {
+      0%   { opacity: 0; }
+      25%  { opacity: 1; }
+      75%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="slide1" class="slide active">
+    <div class="slide-content">ALBUM OF THE WEEK</div>
+  </div>
+
+  <div id="slide2" class="slide">
+    <img src="https://f4.bcbits.com/img/a2926452844_10.jpg" alt="Slide Image"/>
+  </div>
+
+  <div id="slide3" class="slide">
+    <div class="slide-content">
+      HEAVY METAL<br />
+      BY CAMERON WINTER
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      { id: 'slide1', duration: 2000 },
+      { id: 'slide2', duration: 1000 },
+      { id: 'slide3', duration: 3000 },
+    ];
+
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        const el = document.getElementById(s.id);
+        if (i === index) {
+          el.classList.add('active');
+          if (s.id === 'slide3') {
+            const content = el.querySelector('.slide-content');
+            content.style.animation = 'none';
+            void content.offsetWidth; // Restart animation
+            content.style.animation = 'fadeInOut 3s ease-in-out forwards';
+          }
+        } else {
+          el.classList.remove('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      showSlide(current);
+      setTimeout(nextSlide, slides[current].duration);
+    }
+
+    setTimeout(nextSlide, slides[0].duration);
+  </script>
+</body>
+</html>
